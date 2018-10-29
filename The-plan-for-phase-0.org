@@ -1,1 +1,34 @@
-Placeholder
+#+title: The plan for phase 0
+
+* Background
+
+This note outlines the plan for phase 0 of nocell, the aim of which is to
+produce, by the end of March 2019, some kind of protoype demonstration. It
+describes the basic ideas behind nocell and ask which of the desiderata it is
+feasible to implement in the time available and which trade-offs we might make.
+
+* Nocell in brief
+
+Nocell is intended to be a programming language, suitable for building the sorts
+of models that are built in spreadsheets by government and business, which
+“compiles to” a spreadsheet. In this way, we hope to obtain the benefits of
+text-based programming languages (modularity, abstraction, code re-use, version
+control, documentation) without losing the benefits of spreadsheet modelling
+(widespread adoption and understanding, perceived simplicity, immediacy).
+
+Nocell is intended to be a *probabilistic programming language*, supporting
+inference and prediction.
+
+** Desiderata
+
+
+
+
+
+
+* Architecture
+
+
+* Trade-offs
+
+
