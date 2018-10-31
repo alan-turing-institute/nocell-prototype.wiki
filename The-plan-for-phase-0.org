@@ -4,38 +4,110 @@
 #+startup: showall
 #+options: toc:nil
 
-** Background
+* Background
 
-This note outlines the plan for phase 0 of nocell, the aim of which is to
-produce, by the end of March 2019, some kind of protoype demonstration. It
-describes the basic ideas behind nocell and ask which of the desiderata it is
-feasible to implement in the time available and which trade-offs we might make.
+This note is a first pass at a plan for phase 0 of nocell. The aim of phase 0 is
+to produce, by the end of March 2019, some kind of protoype demonstration. 
 
 ** Nocell in brief
 
-Nocell is intended to be a programming language, suitable for building the sorts
-of models that are built in spreadsheets by government and business, which
-“compiles to” a spreadsheet. In this way, we hope to obtain the benefits of
-text-based programming languages (modularity, abstraction, code re-use, version
-control, documentation) without losing the benefits of spreadsheet modelling
-(widespread adoption and understanding, perceived simplicity, immediacy).
+Nocell is intended to be a programming language suitable for building the sorts
+of models that are presently built as spreadsheets in government and in
+business. The idea is that a nocell program will “compile to” a spreadsheet. In
+this way, we hope to obtain the benefits of text-based programming languages
+(modularity, abstraction, code re-use, version control, documentation) without
+losing the benefits of spreadsheet modelling (widespread adoption and
+understanding, perceived simplicity, immediacy).
 
-Nocell is intended to be a /probabilistic programming language/, supporting
-inference and prediction.
+Furthermore, nocell is intended to be a /probabilistic programming language/,
+supporting inference and prediction.
 
-The intended user is a sophisticated user of Excel who does not have significant
-programming experience.
+The intended user of nocell is already a reasonably sophisticated user of Excel
+who may not have significant programming experience.
 
-*** Desiderata
+** Desiderata
 
+**** Things that spreadsheets do well
 
+There are presumably good reasons for the popularity of spreadsheets as a sort
+of end-user programming tool and it would be really useful not to lose these too
+much. I am not entirely sure what those reasons are but the following seem to me
+to be worthy of some thought:
 
+1. Immediacy. A spreadsheet is at once a model and the output of the execution
+   of that model. Changing a cell immediately changes all dependent cells and
+   the impact is immediately visible. This sort of feedback seems to help users
+   a lot. Can we do something similar? Perhaps along the lines of [[file:Further-reading.org::*Bret%20Victor][Bret Victor's
+   work]]? One thing in our favour is that the sort of programs you write in
+   spreadsheets are guaranteed to termtinate (and in reasonably short order,
+   too).
 
+2. Deferred thinking. One of the nice things about Excel is that you can build
+   models bit by bit. Here are some examples:
 
+   1) You can refer to cells that don't yet have things in them;
+   2) You can insert cells (which move all the other cells around) and then
+      relink the dependency graph;
+   3) You don't have to think about naming things until later.
+
+   These are all ways of deferring having to think about something until you are
+   in a better place to think about it, and are therefore perhaps a kind of
+   “top-down programming” technique.
+
+3. Concreteness. People struggle with abstraction (which might be a bit of a
+   problem, since that's a huge part of programming). In a spreadsheet, one
+   doesn't define functions: one instead writes down some computation on
+   specific numbers (or at any rate specific cells) 
+
+**** Things that are good about programming
+
+On the other hand, I don't want to lose some of the stuff that's great about
+programming, namely that it's a 
+
+**** How can we win?
+
+Finally, ssh, things we do better ...
+
+[Don't want separate IDE, or at least, don't want it to be necessary.]
 
 ** Architecture
 
+A spreadsheet may be thought of as a very restricted functional programming
+language. Every non-empty cell is either a value or a function of the values of
+a fixed set of other cells. The directed graph of these dependencies does not
+contain cycles.[fn:1] Thus, I propose that we define this language, and
+implement nocell as a compiler to this language. In fact, I think it makes sense
+to have a three-level architecture, as follows.
+
+
+
+
+** Directions
+
+
 
 ** Trade-offs
+
+ssh -- has to do something better to drive adoption -- that thing could be ppl,
+or it could be layout
+
+
+
+There are a /lot/ of ideas to explore in nocell, and five months isn't nearly
+sufficient to get all of them even to the stage of an alpha release. We will
+need to pick some to focus on and ignore others. Here are some thoughts on the
+trade-offs we might make.
+
+
+
+* Further reading
+
+See [[file:Further-reading.org][Further reading]].
+
+
+* Footnotes
+
+[fn:1] Well, there is a notion of “circular references” in Excel, which I
+propose to leave for another day.
 
 
