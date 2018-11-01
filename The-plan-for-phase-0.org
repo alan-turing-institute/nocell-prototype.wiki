@@ -27,6 +27,9 @@ who may not have significant programming experience.
 
 ** Desiderata
 
+The following are somewhat inchoate thoughts without a great deal of technical
+detail, intended mostly to provide some inspiration.
+
 **** Things that spreadsheets do well
 
 There are presumably good reasons for the popularity of spreadsheets as a sort
@@ -52,21 +55,39 @@ to be worthy of some thought:
 
    These are all ways of deferring having to think about something until you are
    in a better place to think about it, and are therefore perhaps a kind of
-   “top-down programming” technique.
+   “top-down programming” technique. 
 
-3. Concreteness. People struggle with abstraction (which might be a bit of a
-   problem, since that's a huge part of programming). In a spreadsheet, one
-   doesn't define functions: one instead writes down some computation on
-   specific numbers (or at any rate specific cells) 
+   See for example [[file:Further-reading.org::*Hazel][the Hazel language]], which provides a live programming
+   enironment for programs with holes.
+
+3. Concreteness. People struggle with abstraction. In a spreadsheet, one doesn't
+   define functions: one instead writes down some computation on specific
+   numbers (or at any rate specific cells) and /then/ abstracts the function
+   (for example, by copying it across a row). I'm not really sure if there's
+   anything to be done here, since I am also claiming that abstraction is a huge
+   part of what programming actually is. (By the way, this talk was very
+   interesting:[[file:Further-reading.org::*Eugenia%20Cheng,%20/Conveying%20the%20power%20of%20abstraction/][Eugenia Cheng, /Conveying the power of abstraction/]]. And maybe
+   Microsoft's work on [[file:Further-reading.org::*Programming%20by%20Example][Programming by Example]]?)
 
 **** Things that are good about programming
 
-On the other hand, I don't want to lose some of the stuff that's great about
-programming, namely that it's a 
+On the other hand, I don't want to lose what's great about programming. In
+particular, a programs are written in some language and represented as a text
+file, editable in any editor (although some editors may offer useful
+interactions, such as instanteous recompilation, tooltips, type-driven
+completion, and so on).
 
 **** How can we win?
 
-Finally, ssh, things we do better ...
+Finally, my sense is that for a novel system to succeed, there must be at least
+one thing it does that you can't do otherwise. People will put up novelty if it
+enables them to do something they couldn't do before, or couldn't do without a
+huge amount of effort. (For example, ~ssh~ would set your ~DISPLAY~ environment
+variable to tunnel your remote X session back over the ssh connection. More
+pertinantly, spreadsheets )
+
+
+ssh, things we do better ...
 
 [Don't want separate IDE, or at least, don't want it to be necessary.]
 
