@@ -5,3 +5,16 @@
 ** Bret Victor
 
 Bret Victor, eg http://worrydream.com/#!/LearnableProgramming
+
+** Eugenia Cheng, /Conveying the power of abstraction/ 
+
+ICFP 2018, https://www.youtube.com/watch?v=PvSpyhm6TUU
+
+** Hazel
+
+A live programming environment with holes:
+https://www.thestrangeloop.com/2018/hazel-a-live-functional-programming-environment-with-typed-holes.html
+
+** Programming by Example
+
+https://www.microsoft.com/en-us/research/publication/machine-learning-framework-programming-example/
