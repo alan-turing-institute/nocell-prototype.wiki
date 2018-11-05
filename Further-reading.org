@@ -18,3 +18,39 @@ https://www.thestrangeloop.com/2018/hazel-a-live-functional-programming-environm
 ** Programming by Example
 
 https://www.microsoft.com/en-us/research/publication/machine-learning-framework-programming-example/
+
+** Probabilistic programming in simpler systems
+
+*** Tabular: A Schema-driven probabilistic programming language
+
+https://www.microsoft.com/en-us/research/publication/tabular-a-schema-driven-probabilistic-programming-language/
+
+*** Spreadsheet queries
+
+<<ref-gordon:ppsq:2014>>
+Gordon, Andrew D, Claudio Russo, Marcin Szymczak, Johannes Borgström,
+Nicolas Rolland, Thore Graepel, and Daniel Tarlow. 2014. “Probabilistic
+Programs as Spreadsheet Queries.” MSR-TR-2014-135. Microsoft Research.
+[[http://research.microsoft.com/pubs/231027/Tabular-spec.pdf]].
+
+
+** Spreadsheets as functional programming
+
+<<ref-SPJ:ucf:2003>>
+Peyton Jones, Simon, Alan Blackwell, and Margaret Burnett. 2003. “A
+User-Centred Approach to Functions in Excel.” In /Proceedings of the
+Eighth Acm Sigplan International Conference on Functional Programming/,
+165--76. ICFP '03. New York, NY, USA: ACM.
+[[http://research.microsoft.com/en-us/um/people/simonpj/papers/excel/excel.htm]].
+
+<<ref-ss-programming:2007>>
+Abraham, Robin, Margaret Burnett, and Martin Erwig. 2007. “Spreadsheet
+Programming.” In /Wiley Encyclopedia of Computer Science and
+Engineering/. John Wiley & Sons, Inc.
+
+<<ref-erwig:gencel:2006>>
+Erwig, Martin, Robin Abraham, Steve Kollmansberger, and Irene
+Cooperstein. 2006. “Gencel: A Program Generator for Correct
+Spreadsheets.” /Journal of Functional Programming/ 16 (03): 293--325.
+[[http://journals.cambridge.org/article_S0956796805005794]].
+
