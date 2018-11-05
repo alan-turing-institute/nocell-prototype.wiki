@@ -11,8 +11,8 @@ to produce, by the end of March 2019, some kind of protoype demonstration.
 
 ** Nocell in brief
 
-Nocell is intended to be a programming language suitable for building the sorts
-of models that are presently built as spreadsheets in government and in
+Nocell is intended to be a programming language, suitable for building the sorts
+of models that are presently built as spreadsheets by government and
 business. The idea is that a nocell program will “compile to” a spreadsheet. In
 this way, we hope to obtain the benefits of text-based programming languages
 (modularity, abstraction, code re-use, version control, documentation) without
@@ -32,10 +32,10 @@ detail, intended mostly to provide some inspiration.
 
 **** Things that spreadsheets do well
 
-There are presumably good reasons for the popularity of spreadsheets as a sort
-of end-user programming tool and it would be really useful not to lose these too
-much. I am not entirely sure what those reasons are but the following seem to me
-to be worthy of some thought:
+There are, presumably, good reasons for the popularity of spreadsheets as a sort
+of end-user programming tool. It would be really useful not to lose these
+benefits. I am not entirely sure what those reasons are but the following seem
+to me to be worthy of some thought:
 
 1. Immediacy. A spreadsheet is at once a model and the output of the execution
    of that model. Changing a cell immediately changes all dependent cells and
@@ -59,37 +59,77 @@ to be worthy of some thought:
 
    See for example [[file:Further-reading.org::*Hazel][the Hazel language]], which provides a live programming
    enironment for programs with holes.
-
+   
 3. Concreteness. People struggle with abstraction. In a spreadsheet, one doesn't
    define functions: one instead writes down some computation on specific
    numbers (or at any rate specific cells) and /then/ abstracts the function
    (for example, by copying it across a row). I'm not really sure if there's
    anything to be done here, since I am also claiming that abstraction is a huge
    part of what programming actually is. (By the way, this talk was very
-   interesting:[[file:Further-reading.org::*Eugenia%20Cheng,%20/Conveying%20the%20power%20of%20abstraction/][Eugenia Cheng, /Conveying the power of abstraction/]]. And maybe
+   interesting: [[file:Further-reading.org::*Eugenia%20Cheng,%20/Conveying%20the%20power%20of%20abstraction/][Eugenia Cheng, /Conveying the power of abstraction/]]. And maybe
    Microsoft's work on [[file:Further-reading.org::*Programming%20by%20Example][Programming by Example]]?)
 
 **** Things that are good about programming
 
 On the other hand, I don't want to lose what's great about programming. In
-particular, a programs are written in some language and represented as a text
-file, editable in any editor (although some editors may offer useful
-interactions, such as instanteous recompilation, tooltips, type-driven
-completion, and so on).
+particular, programs are written in some language and represented as a text
+file, editable in any editor (although some editors or IDEs may offer useful
+interactions like instanteous recompilation, tooltips, type-driven completion,
+and so on).
 
 **** How can we win?
 
 Finally, my sense is that for a novel system to succeed, there must be at least
-one thing it does that you can't do otherwise. People will put up novelty if it
-enables them to do something they couldn't do before, or couldn't do without a
-huge amount of effort. (For example, ~ssh~ would set your ~DISPLAY~ environment
-variable to tunnel your remote X session back over the ssh connection. More
-pertinantly, spreadsheets )
+one thing it does that couldn't be done otherwise. People will put up novelty if
+it enables them to do something they couldn't do before, or anyway couldn't do
+without a huge amount of effort. 
 
+For example, ~ssh~ would set your ~DISPLAY~ environment variable to tunnel your
+remote X session back over the ssh connection. More pertinantly, spreadsheet
+programs themselves (specifically VisiCalc) were the reason you bought and put
+up with owning a computer.
 
-ssh, things we do better ...
+The “real” feature of nocell is that it's a programming language, having
+abstraction, modularity, and so on. But I suspect that, at least on first
+glance, the intended user will see those features as part of the learning
+curve. We must tempt them with something else. Some ideas for this are:
 
-[Don't want separate IDE, or at least, don't want it to be necessary.]
+1. Well-designed (instant!), automatic formatting for standard types of
+   structures. We might be able nicely to structure functions and tables (with
+   rules and so on) easily. We could generate output for different backends
+   (Excel, HTML, text, ...). In any case, nocell should have some concept of
+   stylesheets.
+
+2. Probabilistic programming. Given that the model is very restricted we could
+   probably write quite a good inference engine. It would be /very/ nice if the
+   user could start by writing a deterministic model and then “upgrade” to a
+   probabilistic one. We need to figure out some way of representing
+   distributions in Excel.
+
+3. A library of straightforward solutions for common difficult problems. For
+   example “looking things up in a table” (or relatinal operations in general)
+   is a common task, usually solved with ~VLOOKUP~ (or, better,
+   ~INDEX~/~MATCH~).  
+
+4. Size. What makes a large spreadsheet large is often simply that the same
+   formulae and structures are repeated over and over again. I'm imaging that,
+   say, the power sector in the 2050 Calculator could be a single page of code,
+   most of which would be commments or documentation. (Although, I suppose this
+   is really just a restatement of the advantages of a programming language.)
+
+5. Documentation. cf. Literate programming, but I don't have a good sense of how
+   this might work.
+
+6. Physical units (and other types). Given that the language is likely to be
+   non--Turing complete, perhaps we could offer a lot of help for the user by
+   doing type inference, ranging from checking (and converting!) physical units,
+   to helping out with incomplete programs, emitting good error messages, and so
+   on.
+   
+   Can we have no /compile/-time errors?! (Similar to the way in which Elm has
+   no run-time errors, but even more so.) In other words, any input would
+   produce some output (ideally, as one is typing).
+
 
 ** Architecture
 
@@ -98,26 +138,55 @@ language. Every non-empty cell is either a value or a function of the values of
 a fixed set of other cells. The directed graph of these dependencies does not
 contain cycles.[fn:1] Thus, I propose that we define this language, and
 implement nocell as a compiler to this language. In fact, I think it makes sense
-to have a three-level architecture, as follows.
+to have a three-level architecture, as follows, from the lowest level to the
+highest:
 
+- grid :: “Bytecode for a virtual spreadsheet.” Cell should express those
+          features of spreadsheets that we wish to support: cells, arranged in
+          two-dimensional grids; built-ins corresponding to spreadsheet
+          functions; values are likely to be string, float (perhaps integer),
+          error; Formatting (possibly semantic). May contain other features
+          (e.g., ranges that can be collapsed) if we want to support those in
+          some system.
+ 
+          The point of cell is to separate the “compile to a spreadsheet”
+          challenge from the “produce an Excel file” challenge.
 
+- cell :: An intermediate language intended to be an abstract model of
+          “generalised spreadsheets“. Not Turing-complete, possibly by allowing
+          structural recursion only (eg, maps and folds) over structures of
+          bounded size. Perhaps typed (/cf./, Haskell Core, where the claim is
+          that being fully typed is a good check on the compiler).
 
-
-** Directions
-
+- nocell :: Whatever the proper language is. “Runtime” means “compile to cell.”
 
 
 ** Trade-offs
 
-ssh -- has to do something better to drive adoption -- that thing could be ppl,
-or it could be layout
-
-
-
-There are a /lot/ of ideas to explore in nocell, and five months isn't nearly
-sufficient to get all of them even to the stage of an alpha release. We will
-need to pick some to focus on and ignore others. Here are some thoughts on the
+There are quite a few ideas to explore in nocell, In Phase 0, we will need to
+pick some to focus on and ignore others. Here are some thoughts on the
 trade-offs we might make.
+
+1. High-level features vs nice output. Should we focus on a good high-level
+   language, so that users can see how it is useful for building models, or the
+   compilation and output aspects, so that users can see how it solves a problem
+   they definitely have (formatting and structure)? 
+
+2. Modelling vs data-handling. Should we focus on facilities for, say, making
+   nice driver-tree models, or should we ensure that managing tabular data (and
+   data import and export) is possible?
+
+3. Determininstic vs probabilistic. How much effort should we put into the
+   probabilistic side? Should that be the main focus, in fact?
+
+
+
+** Suggestions for limitations for version alpha
+
+1. One output sheet only.
+
+2. No array formulae; no Tables.
+
 
 
 
@@ -128,7 +197,7 @@ See [[file:Further-reading.org][Further reading]].
 
 * Footnotes
 
-[fn:1] Well, there is a notion of “circular references” in Excel, which I
-propose to leave for another day.
+[fn:1] Well, there /is/ a notion of “circular references” in Excel but I propose
+       to leave that for another day.
 
 
