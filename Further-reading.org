@@ -54,3 +54,8 @@ Cooperstein. 2006. “Gencel: A Program Generator for Correct
 Spreadsheets.” /Journal of Functional Programming/ 16 (03): 293--325.
 [[http://journals.cambridge.org/article_S0956796805005794]].
 
+*** Calculation View
+
+https://www.microsoft.com/en-us/research/uploads/prod/2018/10/sarkar_2018_calcview.pdf
+
+
