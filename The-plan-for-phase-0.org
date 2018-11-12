@@ -107,9 +107,9 @@ curve. We must tempt them with something else. Some ideas for this are:
    distributions in Excel.
 
 3. A library of straightforward solutions for common difficult problems. For
-   example “looking things up in a table” (or relatinal operations in general)
-   is a common task, usually solved with ~VLOOKUP~ (or, better,
-   ~INDEX~/~MATCH~).  
+   example “looking things up in a table” (or relational operations in general)
+   is a common task, usually solved with ~VLOOKUP~ (or, slightly better,
+   ~INDEX~/~MATCH~).
 
 4. Size. What makes a large spreadsheet large is often simply that the same
    formulae and structures are repeated over and over again. I'm imaging that,
@@ -186,6 +186,8 @@ trade-offs we might make.
 1. One output sheet only.
 
 2. No array formulae; no Tables.
+
+3. No charts.
 
 
 
