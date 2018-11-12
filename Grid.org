@@ -1,0 +1,25 @@
+#+title: Notes on Grid
+
+#+begin_src bnf
+# A sheet is a list of cells
+<sheet> ::= <cell-decl> ...
+
+# A cell is an address, a value, and a format
+<cell-decl> ::= (<cell-addr> <cell-value> <cell-format>)
+
+# An address is a row and a column
+<cell-addr> ::= (<col-addr> <row-addr>)
+
+# 
+
+
+<col-addr> ::= 1 | 2 | 3 | ...
+<row-addr> ::= 1 | 2 | 3 | ...
+
+#+end_src
+
+Notes:
+
+1. cell-decl may occur in any order;
+2. if two cell-decl have the same cell-addr, a warning is emitted and the last
+   one has precedence;
