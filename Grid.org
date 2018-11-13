@@ -2,7 +2,7 @@
 
 #+begin_src bnf
 # A sheet is a list of cells
-<sheet> ::= <cell-decl> ...
+<sheet> ::= (<cell-decl> ... )
 
 # A cell is an address, a value, and a format
 <cell-decl> ::= (<cell-addr> <cell-value> <cell-format>)
@@ -13,15 +13,35 @@
 <col-addr> ::= 1 | 2 | 3 | ...
 <row-addr> ::= 1 | 2 | 3 | ...
 
-# A value is an atomic type or a formula
-<cell-value> ::= <builtin> | <formula>
-<builtin>    ::= <Integer> | <Inexact-Rational> | <String> | <Boolean> | <Error> 
-<formula>    ::= 
+# A cell value is an atomic value or a formula
+<cell-value> ::= <formula>
+<formula>    ::= <atomic-value>
+                 | <cell-addr>
+                 | <range-spec>
+                 | (apply <builtin> <formula> <formula> ...)
+
+<builtin> ::= <builtin-atomic> | <builtin-range>
+<atomic-value>  ::= <Integer> | <Inexact-Rational> | <String> | <Boolean> | <Error> 
+<range-spec> ::= (<cell-addr> <cell-addr>)
+<builtin-atomic> ::=
+# Unary and binary + and - 
+    | + | -
+    | * | / | quotient | remainder 
+    | modulo
+    | abs | max | min | round | floor | ceiling | truncate
+    | = | < | <= | > | >=
+    | sqrt | expt | exp | log | log10
+    | sin | cos | tan | asin | acos | atan
+    | random
+    | vector-ref | array-ref | 
+<builtin-range> ::=
+    | sum | count | average
+
 
 # I haven't figured out formats yet. But format-depth means the depth of this
 # cell in the function tree.
 <cell-format> ::= (<format-type> <format-depth>)
-<format-type> ::= none
+<format-type> ::= none 
 <format-depth> ::= <Natural>
 
 #+end_src
