@@ -18,7 +18,7 @@
                  | (apply <builtin> <cell-expr> <cell-expr> ...)
                  
 # A cell expression is a literal value or a formula
-<cell-expr> ::= <literal> lkkkkkkkkkkkklllllll,
+<cell-expr> ::= <literal>
                  | <cell-addr>
                  | <range-addr>
                  | (apply <builtin> <cell-expr> <cell-expr> ...)
