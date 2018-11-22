@@ -1,60 +1,22 @@
 #+title: Notes on Grid
 
-#+begin_src bnf
-# A sheet is a list of cells
-<sheet> ::= (<cell-decl> ... )
+* Notes
 
-# A cell is an address, an expression, and a format
-<cell-decl> ::= (<cell-addr> <cell-value> <cell-format>)
+For $M$ and $M$ non-negative integers, an $M\times N$ /grid/ is the set of all
+pairs of integers $(m, n)$ where $0\leq m < M$ and $0\leq n < N$. An $M\times N$
+/array/ is a map from an $M\times N$ grid to some other domain. In the
+following, that other domain will be the set of all possible /cell values/ (see
+below).
 
-# An address is a row and a column
-<cell-addr> ::= (<col-addr> <row-addr>)
+Note that cell values are immutable. 
 
-<col-addr> ::= 1 | 2 | 3 | ...
-<row-addr> ::= 1 | 2 | 3 | ...
-
-<cell-value> ::= <literal>
-                 | <cell-addr>
-                 | (apply <builtin> <cell-expr> <cell-expr> ...)
-                 
-# A cell expression is a literal value or a formula
-<cell-expr> ::= <literal>
-                 | <cell-addr>
-                 | <range-addr>
-                 | (apply <builtin> <cell-expr> <cell-expr> ...)
-
-<range-addr> ::= (<cell-addr> <cell-addr>)
-
-<literal>  ::= <Integer> | <Inexact-Rational> | <String> | <Boolean> | <Error> 
-<builtin> ::=
-# Unary and binary + and - and n-ary +
-    | + | -
-    | * | / | quotient | remainder 
-    | modulo
-    | abs | max | min | round | floor | ceiling | truncate
-    | = | < | <= | > | >=
-    | sqrt | expt | exp | log | log10
-    | sin | cos | tan | asin | acos | atan
-    | random
-# The following take an argument that is a range
-    | vector-index | vector-match | 
-    | array-index | array-match
-    | sum | count | average
-    
-
-# I haven't figured out formats yet. But format-depth means the depth of this
-# cell in the function tree.
-<cell-format> ::= (<format-type> <format-depth>)
-<format-type> ::= none 
-<format-depth> ::= <Natural>
-
-#+end_src
+The value of a ~grid~ program is an array. The main, non-trivial challenge in
+evaluating a ~grid~ program is in sorting out the references.
 
 
-Notes:
 
-There's a difference between the allowed inputs to constructors, and guarantees
-about the structures produced.
+
+
 
 For the language version:
 
@@ -75,4 +37,67 @@ In general:
 
 2. Formats are purely semantic. There is no facility in Grid to define your own
    colours etc -- that's all in the backends and are backend-specific.
+
+
+
+* Grammar
+
+#+begin_src bnf
+# A sheet is a list of cells
+<sheet> ::= (<cell-decl> ... )
+
+# A cell is an address, an expression, and a format
+<cell-decl> ::= (<cell-addr> <cell-value> <cell-format>)
+
+# An address is a row and a column
+<cell-addr> ::= (<col-addr> <row-addr>)
+
+<col-addr> ::= 1 | 2 | 3 | ...
+<row-addr> ::= 1 | 2 | 3 | ...
+
+<cell-value> ::= | Empty
+                 | <literal>
+                 | <cell-addr>
+                 | (apply <builtin> <cell-expr> <cell-expr> ...)
+                 
+# A cell expression is a literal value or a formula
+<cell-expr> ::= <literal>
+                 | <cell-addr>
+                 | <range-addr>
+                 | (apply <builtin> <cell-expr> <cell-expr> ...)
+
+<range-addr> ::= (<cell-addr> <cell-addr>)
+
+<literal>  ::= <Integer> | <Inexact-Rational> | <String> | <Boolean> | <Error> 
+<builtin> ::=
+## Number ... -> Number
+# Unary and binary + and - and n-ary +
+    | + | -
+    | * | / | quotient | remainder 
+    | modulo
+    | abs | max | min | round | floor | ceiling | truncate
+    | sin | cos | tan | asin | acos | atan
+    | random
+    | sqrt | expt | exp | log | log10
+## Number ... -> Boolean
+## String ... -> Boolean
+    | = | < | <= | > | >=
+## Number -> String
+## String -> Number
+## Boolean -> Any
+    | if 
+## The following take an argument that is a range
+    | vector-index | vector-match | 
+    | array-index | array-match
+    | sum | count | average
+    
+
+# I haven't figured out formats yet. But format-depth means the depth of this
+# cell in the function tree.
+<cell-format> ::= (<format-type> <format-depth>)
+<format-type> ::= none 
+<format-depth> ::= <Natural>
+
+#+end_src
+
 
