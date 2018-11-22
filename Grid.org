@@ -4,7 +4,7 @@
 # A sheet is a list of cells
 <sheet> ::= (<cell-decl> ... )
 
-# A cell is an address, a value, and a format
+# A cell is an address, an expression, and a format
 <cell-decl> ::= (<cell-addr> <cell-value> <cell-format>)
 
 # An address is a row and a column
@@ -13,18 +13,21 @@
 <col-addr> ::= 1 | 2 | 3 | ...
 <row-addr> ::= 1 | 2 | 3 | ...
 
-# A cell value is an atomic value or a formula
-<cell-value> ::= <formula>
-<formula>    ::= <atomic-value>
+<cell-value> ::= <literal>
                  | <cell-addr>
-                 | <range-spec>
-                 | (apply <builtin> <formula> <formula> ...)
+                 | (apply <builtin> <cell-expr> <cell-expr> ...)
+                 
+# A cell expression is a literal value or a formula
+<cell-expr> ::= <literal> lkkkkkkkkkkkklllllll,
+                 | <cell-addr>
+                 | <range-addr>
+                 | (apply <builtin> <cell-expr> <cell-expr> ...)
 
-<builtin> ::= <builtin-atomic> | <builtin-range>
-<atomic-value>  ::= <Integer> | <Inexact-Rational> | <String> | <Boolean> | <Error> 
-<range-spec> ::= (<cell-addr> <cell-addr>)
-<builtin-atomic> ::=
-# Unary and binary + and - 
+<range-addr> ::= (<cell-addr> <cell-addr>)
+
+<literal>  ::= <Integer> | <Inexact-Rational> | <String> | <Boolean> | <Error> 
+<builtin> ::=
+# Unary and binary + and - and n-ary +
     | + | -
     | * | / | quotient | remainder 
     | modulo
@@ -33,10 +36,11 @@
     | sqrt | expt | exp | log | log10
     | sin | cos | tan | asin | acos | atan
     | random
-    | vector-ref | array-ref | 
-<builtin-range> ::=
+# The following take an argument that is a range
+    | vector-index | vector-match | 
+    | array-index | array-match
     | sum | count | average
-
+    
 
 # I haven't figured out formats yet. But format-depth means the depth of this
 # cell in the function tree.
