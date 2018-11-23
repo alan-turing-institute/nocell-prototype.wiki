@@ -20,7 +20,8 @@ Note that cell values are immutable.
 The value of a ~grid~ program is an array. The main, non-trivial challenge in
 evaluating a ~grid~ program is in sorting out the references.
 
-
+PUSH: Should grid be "a set of cells" or "a hierarchical set of two-dimensional
+containers"? 
 
 
 
