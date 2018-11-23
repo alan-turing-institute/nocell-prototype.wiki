@@ -1,4 +1,5 @@
 #+title: Notes on Grid
+#+startup: showall
 
 * Notes
 
@@ -6,7 +7,13 @@ For $M$ and $M$ non-negative integers, an $M\times N$ /grid/ is the set of all
 pairs of integers $(m, n)$ where $0\leq m < M$ and $0\leq n < N$. An $M\times N$
 /array/ is a map from an $M\times N$ grid to some other domain. In the
 following, that other domain will be the set of all possible /cell values/ (see
-below).
+below, but note that a formula is a possible cell value). 
+
+A /cell address/ is a pair $(m, n)$. For some cell address $(m, n)$, we call $m$
+the /column/ and $n$ the /row/. A /range address/ is a contiguous rectangle of
+cell addresses. That is, for cell address $(m, n)$ and non-negative integers $W$
+and $H$, a range address is all pairs $(m + w, n + h)$ with $0\leq w < W$ and
+$0\leq h < H$. We call $W$ the /width/ and $H$ the /height/ of the range.
 
 Note that cell values are immutable. 
 
@@ -86,10 +93,11 @@ In general:
 ## String -> Number
 ## Boolean -> Any
     | if 
-## The following take an argument that is a range
+## The following take or return an argument that is a range
     | vector-index | vector-match | 
     | array-index | array-match
-    | sum | count | average
+    | offset
+    | sum | count | mean | median | mode | quartile
     
 
 # I haven't figured out formats yet. But format-depth means the depth of this
