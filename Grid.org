@@ -3,6 +3,10 @@
 
 * Notes
 
+The following defines a single-sheet spreadsheet without named ranges.
+
+* Definitions
+
 For $M$ and $M$ non-negative integers, an $M\times N$ /grid/ is the set of all
 pairs of integers $(m, n)$ where $0\leq m < M$ and $0\leq n < N$. An $M\times N$
 /array/ is a map from an $M\times N$ grid to some other domain. In the
@@ -26,18 +30,8 @@ containers"?
 
 
 
-For the language version:
+* Values
 
-1. cell-decls may occur in any order;
-
-2. if two cell-decl have the same cell-addr, a warning is emitted and the last
-   one has precedence.
-
-For the structures:
-
-1. A cell formula may refer only to cells already declared;
-
-2. No two cells may have the same adress.
 
 In general:
 
@@ -47,8 +41,12 @@ In general:
    colours etc -- that's all in the backends and are backend-specific.
 
 
+* Language
 
-* Grammar
+** Grammar
+
+** Semantics
+
 
 #+begin_src bnf
 # A sheet is a list of cells
