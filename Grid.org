@@ -23,28 +23,20 @@ evaluating a ~grid~ program is in sorting out the references.
 PUSH: Should grid be "a set of cells" or "a hierarchical set of two-dimensional
 containers"? 
 
+** What do we do normally in spreadsheets?
+
+- Some references are "leftwards" or "upwards" in "the local block." These
+  typically are used by replicated formulae. 
+
+- Some references go to "the same place, in other blocks like this one."
+
+- Some references are to "global constants", at a fixed place. (Though usually
+  that fixed place is also left or up.)
 
 
 
-For the language version:
+ 
 
-1. cell-decls may occur in any order;
-
-2. if two cell-decl have the same cell-addr, a warning is emitted and the last
-   one has precedence.
-
-For the structures:
-
-1. A cell formula may refer only to cells already declared;
-
-2. No two cells may have the same adress.
-
-In general:
-
-1. Nocell never emits a cell whose value is of type <Error>
-
-2. Formats are purely semantic. There is no facility in Grid to define your own
-   colours etc -- that's all in the backends and are backend-specific.
 
 
 
