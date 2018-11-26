@@ -27,8 +27,15 @@ evaluating a ~grid~ program is in sorting out the references.
 PUSH: Should grid be "a set of cells" or "a hierarchical set of two-dimensional
 containers"? 
 
+** What do we do normally in spreadsheets?
 
+- Some references are "leftwards" or "upwards" in "the local block." These
+  typically are used by replicated formulae. 
 
+- Some references go to "the same place, in other blocks like this one."
+
+- Some references are to "global constants", at a fixed place. (Though usually
+  that fixed place is also left or up.)
 
 * Values
 
@@ -39,6 +46,10 @@ In general:
 
 2. Formats are purely semantic. There is no facility in Grid to define your own
    colours etc -- that's all in the backends and are backend-specific.
+
+
+
+
 
 
 * Language
