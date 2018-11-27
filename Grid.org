@@ -5,6 +5,13 @@
 
 The following defines a single-sheet spreadsheet without named ranges.
 
+The tricky bit is the references. References to a row or a column can be
+relative or absolute. The difference does not affect the output of the
+spreadsheet: it encodes some property of the computation being
+done. When we imagine that the computation will be mapped over some input
+vector, the input is encoded with a relative reference.  
+
+
 * Definitions
 
 For $M$ and $M$ non-negative integers, an $M\times N$ /grid/ is the set of all
