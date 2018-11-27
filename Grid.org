@@ -8,8 +8,40 @@ The following defines a single-sheet spreadsheet without named ranges.
 The tricky bit is the references. References to a row or a column can be
 relative or absolute. The difference does not affect the output of the
 spreadsheet: it encodes some property of the computation being
-done. When we imagine that the computation will be mapped over some input
-vector, the input is encoded with a relative reference.  
+done. Roughly, we'd like inputs that represent function arguments to use
+relative references and inputs that represent “variables in scope” (or “in a
+closure”) to use absolute references.
+
+This is not quite what happens in “well-designed Excel models” (WDEM). Consider
+a function of two variables, say ~=(Xi + Yj)~, where ~Xi~ and ~Yj~ range over
+the entries in a matrix. We might consider writing the spreadsheet as follows:
+
+|   |  A | B | C           |
+|---+----+---+-------------|
+| 1 |  X | Y | Output      |
+| 2 | 10 |   |             |
+| 3 |    | 1 | ~=$A$2+$B3~ |
+| 4 |    | 2 | ~=$A$2+$B4~ |
+| 5 |    |   |             |
+| 6 | 20 |   |             |
+| 7 |    | 1 | ~=$A$6+$B7~ |
+| 8 |    | 2 | ~=$A$6+$B8~ |
+|---+----+---+-------------|
+
+The relative references here are only to the rows of ~Y~. Thus, if we wished to
+extend this spreadsheet by adding additional ~Y~, we could do so by inserting a
+row (say after row 4) and copying and pasting the formula from the cell
+above. But if we wished to extend the model by adding new ~X~, we could not add
+a new block with copy-and-paste because the references to the value of ~X~ would
+refer to the original block. If, on the other hand, we were to use relative
+references throughout, then we could copy and paste a block (say rows 6, 7,
+and 8) but we could not do the previous trick when adding new ~Y~.
+
+
+
+
+
+
 
 
 * Definitions
