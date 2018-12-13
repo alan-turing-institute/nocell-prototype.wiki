@@ -37,8 +37,24 @@ refer to the original block. If, on the other hand, we were to use relative
 references throughout, then we could copy and paste a block (say rows 6, 7,
 and 8) but we could not do the previous trick when adding new ~Y~.
 
+In summary, I'd like:
 
+- the /output/ of ~grid~ (the value of a ~grid~ expression) to be a data
+  structure that references cells by number and specifies absolute or relative
+  for both rows and columns;
 
+- ~grid~ itself to use names;
+
+- but not have to repeat slight variations on names for relative addresses;
+
+- to cope with ranges as well.
+
+** What is a spreadsheet?
+
+- Cell reference /differences/ are a rng (?) -- anyway, integers with addition and
+  multiplication (by integers).
+
+ 
 
 
 
