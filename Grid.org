@@ -1,125 +1,80 @@
 #+title: Notes on Grid
 #+startup: showall
 
-* Notes
+* Sheets
 
 The following defines a single-sheet spreadsheet without named ranges.
 
-The tricky bit is the references. References to a row or a column can be
-relative or absolute. The difference does not affect the output of the
-spreadsheet: it encodes some property of the computation being
-done. Roughly, we'd like inputs that represent function arguments to use
-relative references and inputs that represent “variables in scope” (or “in a
-closure”) to use absolute references.
-
-This is not quite what happens in “well-designed Excel models” (WDEM). Consider
-a function of two variables, say ~=(Xi + Yj)~, where ~Xi~ and ~Yj~ range over
-the entries in a matrix. We might consider writing the spreadsheet as follows:
-
-|   |  A | B | C           |
-|---+----+---+-------------|
-| 1 |  X | Y | Output      |
-| 2 | 10 |   |             |
-| 3 |    | 1 | ~=$A$2+$B3~ |
-| 4 |    | 2 | ~=$A$2+$B4~ |
-| 5 |    |   |             |
-| 6 | 20 |   |             |
-| 7 |    | 1 | ~=$A$6+$B7~ |
-| 8 |    | 2 | ~=$A$6+$B8~ |
-|---+----+---+-------------|
-
-The relative references here are only to the rows of ~Y~. Thus, if we wished to
-extend this spreadsheet by adding additional ~Y~, we could do so by inserting a
-row (say after row 4) and copying and pasting the formula from the cell
-above. But if we wished to extend the model by adding new ~X~, we could not add
-a new block with copy-and-paste because the references to the value of ~X~ would
-refer to the original block. If, on the other hand, we were to use relative
-references throughout, then we could copy and paste a block (say rows 6, 7,
-and 8) but we could not do the previous trick when adding new ~Y~.
-
-In summary, I'd like:
-
-- the /output/ of ~grid~ (the value of a ~grid~ expression) to be a data
-  structure that references cells by number and specifies absolute or relative
-  for both rows and columns;
-
-- ~grid~ itself to use names;
-
-- but not have to repeat slight variations on names for relative addresses;
-
-- to cope with ranges as well.
-
-** What is a spreadsheet?
-
-- Cell reference /differences/ are a rng (?) -- anyway, integers with addition and
-  multiplication (by integers).
-
- 
-
-
-
-
-
-* Definitions
-
 For $M$ and $M$ non-negative integers, an $M\times N$ /grid/ is the set of all
 pairs of integers $(m, n)$ where $0\leq m < M$ and $0\leq n < N$. An $M\times N$
-/array/ is a map from an $M\times N$ grid to some other domain. In the
-following, that other domain will be the set of all possible /cell values/ (see
-below, but note that a formula is a possible cell value). 
+/sheet/ is a map from an $M\times N$ grid to the set of possible /cell
+values/ (see below).
 
-A /cell address/ is a pair $(m, n)$. For some cell address $(m, n)$, we call $m$
-the /column/ and $n$ the /row/. A /range address/ is a contiguous rectangle of
-cell addresses. That is, for cell address $(m, n)$ and non-negative integers $W$
-and $H$, a range address is all pairs $(m + w, n + h)$ with $0\leq w < W$ and
-$0\leq h < H$. We call $W$ the /width/ and $H$ the /height/ of the range.
+A /cell address/ is a pair $(m, n)$. We call $m$ the /column/ and $n$ the
+/row/. A /range address/ is a contiguous rectangle of cell addresses. That is,
+for cell address $(m, n)$ and non-negative integers $W$ and $H$, a range address
+is all pairs $(m + w, n + h)$ with $0\leq w < W$ and $0\leq h < H$. We call $W$
+the /width/ and $H$ the /height/ of the range.
 
-Note that cell values are immutable. 
-
-The value of a ~grid~ program is an array. The main, non-trivial challenge in
+The value of a ~grid~ program is a sheet. The main, non-trivial challenge in
 evaluating a ~grid~ program is in sorting out the references.
 
-PUSH: Should grid be "a set of cells" or "a hierarchical set of two-dimensional
-containers"? 
+** Cells
 
-** What do we do normally in spreadsheets?
+Cells contain expressions and metadata. All values in our model are arrays; a
+single value is a $1\times 1$ array. The possible value ‘nothing’ occurs when a
+cell refers to an empty cell (note that functions replace empty cells with
+values appropriate to their domain).
 
-- Some references are "leftwards" or "upwards" in "the local block." These
-  typically are used by replicated formulae. 
+The following describes the contents of cells.
 
-- Some references go to "the same place, in other blocks like this one."
+#+begin_src bnf
+# A cell is a pair 
+<cell> ::= (<expression> <meta>)
 
-- Some references are to "global constants", at a fixed place. (Though usually
-  that fixed place is also left or up.)
+<expression> ::= <value>
+               | <application>
+               | <reference>
+               | <name>
 
-* Values
+<value> ::= Array-of <atomic-value>
 
+<atomic-value> ::= number?
+                 | string?
+                 | boolean?
+                 | nothing?
+#+end_src
 
-In general:
+Aside: We had some discussion about whether ~nothing?~ should not be an
+~<expression>~; after all, in some spreadsheets there are empty cells. However,
+it seemed convenient to unify the result of evaluating a range with ~<value>~'s
+so that we only pass one thing to functions (namely, ~<values>~), and it is the
+case that not all functions treat an empty cell in the same way. (For example,
+~SUM~ replaces it with 0, ~AVERAGE~ ignores it, and so on.)
 
-1. Nocell never emits a cell whose value is of type <Error>
+Aside: A ~<value>~ is always an array. Many values will be 1×1 arrays: we call
+these /simple values/. ~<value>'s have a non-zero dimension.
 
-2. Formats are purely semantic. There is no facility in Grid to define your own
-   colours etc -- that's all in the backends and are backend-specific.
+An application is a function application of a built-in function to zero or more
+expressions.
 
+#+begin_src bnf
+<application> ::= (<builtin> <expression> ...)
+#+end_src 
 
+Our model is an ~<expression>~ is evaluated to give a ~<value>~; then it is
+values that are passed to the builtins. However, note that the value of a cell
+is the top-left atomic value of the value of its expression.
 
+Builtins come in different groups, depending on the usual type of the
+arguments. Some builtins require their arguments to be simple values; some allow
+non-simple values.  
 
-
-
-* Language
-
-** Grammar
-
-** Semantics
+-------
+THE FOLLOWING IS OUT OF DATE
 
 
 #+begin_src bnf
-# A sheet is a list of cells
-<sheet> ::= (<cell-decl> ... )
-
-# A cell is an address, an expression, and a format
-<cell-decl> ::= (<cell-addr> <cell-value> <cell-format>)
 
 # An address is a row and a column
 <cell-addr> ::= (<col-addr> <row-addr>)
