@@ -45,30 +45,37 @@ The following describes the contents of cells.
                  | nothing?
 #+end_src
 
-Aside: We had some discussion about whether ~nothing?~ should not be an
+/Aside:/ We had some discussion about whether ~nothing?~ should not be an
 ~<expression>~; after all, in some spreadsheets there are empty cells. However,
 it seemed convenient to unify the result of evaluating a range with ~<value>~'s
 so that we only pass one thing to functions (namely, ~<values>~), and it is the
 case that not all functions treat an empty cell in the same way. (For example,
 ~SUM~ replaces it with 0, ~AVERAGE~ ignores it, and so on.)
 
-Aside: A ~<value>~ is always an array. Many values will be 1×1 arrays: we call
+/Aside:/ A ~<value>~ is always an array. Many values will be 1×1 arrays: we call
 these /simple values/. ~<value>'s have a non-zero dimension.
 
-An application is a function application of a built-in function to zero or more
+An application is an application of a built-in function to zero or more
 expressions.
 
 #+begin_src bnf
 <application> ::= (<builtin> <expression> ...)
 #+end_src 
 
-Our model is an ~<expression>~ is evaluated to give a ~<value>~; then it is
+Our model is that an ~<expression>~ is evaluated to give a ~<value>~; then it is
 values that are passed to the builtins. However, note that the value of a cell
 is the top-left atomic value of the value of its expression.
 
 Builtins come in different groups, depending on the usual type of the
 arguments. Some builtins require their arguments to be simple values; some allow
 non-simple values.  
+
+
+
+
+
+
+
 
 -------
 THE FOLLOWING IS OUT OF DATE
@@ -128,4 +135,20 @@ THE FOLLOWING IS OUT OF DATE
 
 #+end_src
 
+
+
+
+** Notes from conversation with TC
+
+The grid language looks like this:
+
+#+begin_src scheme
+(sheet
+ (row
+  (cell 1 #:name fred) (cell (app + 1 :fred)) ...)
+ (row ..)
+ ..
+ )
+
+#+end_src
 
