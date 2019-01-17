@@ -160,34 +160,19 @@ highest:
 
 - nocell :: Whatever the proper language is. “Runtime” means “compile to cell.”
 
-
-** Trade-offs
-
-There are quite a few ideas to explore in nocell, In Phase 0, we will need to
-pick some to focus on and ignore others. Here are some thoughts on the
-trade-offs we might make.
-
-1. High-level features vs nice output. Should we focus on a good high-level
-   language, so that users can see how it is useful for building models, or the
-   compilation and output aspects, so that users can see how it solves a problem
-   they definitely have (formatting and structure)? 
-
-2. Modelling vs data-handling. Should we focus on facilities for, say, making
-   nice driver-tree models, or should we ensure that managing tabular data (and
-   data import and export) is possible?
-
-3. Determininstic vs probabilistic. How much effort should we put into the
-   probabilistic side? Should that be the main focus, in fact?
-
-
-
-** Suggestions for limitations for version alpha
+** Notes on version alpha
 
 1. One output sheet only.
 
-2. No array formulae; no Tables.
+2. All references are named, and are converted to relative references in the
+   output.
 
-3. No charts.
+3. Version 0 of nocell is whatever the JAGS language is.
+
+4. Version 0 of cell is whatever looks intermediate between JAGS and grid.
+
+
+
 
 
 
